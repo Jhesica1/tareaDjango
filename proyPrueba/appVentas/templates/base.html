@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ventas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* LED Border Effect para HEADER */
+        .led-header-frame {
+            position: relative;
+            margin: 20px auto 40px;
+            max-width: 1200px;
+            padding: 30px;
+        }
+
+        .header-led-border {
+            position: absolute;
+            border: 3px solid transparent;
+            border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff) 1;
+            animation: ledGlow 2s linear infinite;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.8),
+                        inset 0 0 20px rgba(255, 0, 255, 0.4);
+        }
+
+        @keyframes ledGlow {
+            0% { border-image-source: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff); }
+            25% { border-image-source: linear-gradient(45deg, #00ffff, #ffff00, #ff00ff, #00ffff); }
+            50% { border-image-source: linear-gradient(45deg, #ffff00, #ff00ff, #00ffff, #ffff00); }
+            75% { border-image-source: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff); }
+            100% { border-image-source: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff); }
+        }
+
+        .header-content {
+            text-align: center;
+        }
+
+        .header-content h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header-content p {
+            font-size: 1.2rem;
+            margin-bottom: 0;
+            color: #ccc;
+            letter-spacing: 2px;
+        }
+
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-name {
+            font-weight: 500;
+            font-size: 1em;
+            color: #00ffff;
+        }
+
+        .home-btn, .logout-btn {
+            background: transparent;
+            color: #00ffff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid #00ffff;
+            font-weight: 500;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .home-btn:hover {
+            background: #ffff00;
+            color: #000;
+            box-shadow: 0 0 20px #ffff00;
+            border-color: #ffff00;
+        }
+
+        .logout-btn:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .nav-link {
+            background: transparent;
+            color: #00ffff;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid #00ffff;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 20px #00ffff;
+            transform: translateY(-2px);
+        }
+
+        .content {
+            padding: 40px 20px;
+        }
+
+        /* ========== ESTILOS COMUNES CON LED ========== */
+        .clientes-section, .tiendas-section, .compras-section, .form-section, .delete-section {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #333;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .section-led-border {
+            position: absolute;
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff) 1;
+            animation: ledGlow 3s linear infinite;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5),
+                        inset 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .clientes-section h2, .tiendas-section h2, .compras-section h2, .form-section h2, .delete-section h2 {
+            color: #00ffff;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #ff00ff;
+            padding-bottom: 10px;
+        }
+
+        .btn-crear {
+            background: transparent;
+            color: #ff00ff;
+            padding: 12px 25px;
+            border: 1px solid #ff00ff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-crear:hover {
+            background: #ff00ff;
+            color: #000;
+            box-shadow: 0 0 20px #ff00ff;
+            transform: translateY(-2px);
+        }
+
+        /* ========== ESTILOS TABLAS ========== */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+
+        .clientes-table, .tiendas-table, .compras-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .clientes-table th, .tiendas-table th, .compras-table th {
+            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+            color: #000;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .clientes-table td, .tiendas-table td, .compras-table td {
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            color: #ccc;
+        }
+
+        .clientes-table tr:last-child td, .tiendas-table tr:last-child td, .compras-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .clientes-table tr:hover, .tiendas-table tr:hover, .compras-table tr:hover {
+            background: #2a2a2a;
+            transition: all 0.2s ease;
+        }
+
+        /* ========== ESTILOS CELDAS ESPECÍFICAS ========== */
+        .id-cell {
+            font-weight: bold;
+            color: #ff00ff;
+            text-align: center;
+            background: #2a1a2a;
+        }
+
+        .name-cell {
+            font-weight: 600;
+            color: #00ffff;
+        }
+
+        .address-cell {
+            max-width: 200px;
+            word-wrap: break-word;
+        }
+
+        .email-cell {
+            color: #ffff00;
+        }
+
+        .date-cell {
+            text-align: center;
+            background: #1a2a2a;
+        }
+
+        .monto-cell {
+            font-weight: bold;
+            color: #00ff00;
+            text-align: right;
+            background: #1a2a1a;
+        }
+
+        /* ========== ESTILOS BOTONES ACCIONES ========== */
+        .actions-cell {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .btn-editar, .btn-borrar {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-editar {
+            background: transparent;
+            color: #00ffff;
+            border: 1px solid #00ffff;
+        }
+
+        .btn-editar:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 15px #00ffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-borrar {
+            background: transparent;
+            color: #ff4444;
+            border: 1px solid #ff4444;
+        }
+
+        .btn-borrar:hover {
+            background: #ff4444;
+            color: #000;
+            box-shadow: 0 0 15px #ff4444;
+            transform: translateY(-2px);
+        }
+
+        /* ========== ESTILOS FORMULARIOS ========== */
+        .form-container {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #00ffff;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 8px;
+            font-size: 1em;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-guardar, .btn-cancelar {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-guardar {
+            background: transparent;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+        }
+
+        .btn-guardar:hover {
+            background: #00ff00;
+            color: #000;
+            box-shadow: 0 0 20px #00ff00;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancelar {
+            background: transparent;
+            color: #ff4444;
+            border: 1px solid #ff4444;
+        }
+
+        .btn-cancelar:hover {
+            background: #ff4444;
+            color: #000;
+            box-shadow: 0 0 20px #ff4444;
+            transform: translateY(-2px);
+        }
+
+        /* ========== ESTILOS ELIMINACIÓN ========== */
+        .delete-confirm {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #ff4444;
+            text-align: center;
+        }
+
+        .delete-confirm p {
+            font-size: 1.2em;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+
+        /* ========== ESTILOS MENSAJES ========== */
+        .empty-message {
+            text-align: center;
+            color: #ff00ff;
+            font-size: 1.2em;
+            padding: 40px;
+            background: #2a1a2a;
+            border-radius: 12px;
+            border: 2px dashed #ff00ff;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            border-top: 1px solid #333;
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ff00ff;
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .clientes-table, .tiendas-table, .compras-table {
+                font-size: 0.85em;
+            }
+
+            .clientes-table th, .tiendas-table th, .compras-table th,
+            .clientes-table td, .tiendas-table td, .compras-table td {
+                padding: 10px 8px;
+            }
+
+            .actions-cell {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .main-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-link {
+                width: 200px;
+                text-align: center;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-crear, .btn-guardar, .btn-cancelar {
+                width: 100%;
+                text-align: center;
+            }
+
+            .user-info {
+                position: static;
+                justify-content: center;
+                margin-bottom: 15px;
+                flex-wrap: wrap;
+            }
+        }
+        /* ========== BOTONES DE NAVEGACIÓN ========== */
+.nav-btn {
+    background: transparent;
+    color: #00ffff;
+    padding: 15px 30px;
+    border: 2px solid #00ffff;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.nav-btn:hover::before {
+    left: 100%;
+}
+
+.nav-btn:hover {
+    background: #00ffff;
+    color: #000;
+    box-shadow: 0 0 25px #00ffff;
+    transform: translateY(-3px);
+}
+
+.btn-icon {
+    font-size: 1.2em;
+}
+
+.btn-text {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Efecto LED para botones activos */
+.nav-btn.active {
+    background: #00ffff;
+    color: #000;
+    box-shadow: 0 0 20px #00ffff;
+}
+
+.nav-btn.active::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 1px solid #00ffff;
+    border-radius: 12px;
+    animation: btnLedGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes btnLedGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+/* ========== ESTILOS PARA FORMULARIOS AUTOMÁTICOS (form.as_p) ========== */
+form p {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+form label {
+    font-weight: 600;
+    color: #00ffff;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 12px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 8px;
+    font-size: 1em;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+    outline: none;
+    border-color: #00ffff;
+    box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.1);
+}
+
+/* Estilos específicos para diferentes tipos de input */
+form input[type="date"] {
+    color-scheme: dark;
+}
+
+form input[type="number"] {
+    color-scheme: dark;
+}
+
+form input[type="email"] {
+    color-scheme: dark;
+}
+
+/* Botones del formulario automático */
+form button[type="submit"] {
+    background: transparent;
+    color: #00ff00;
+    padding: 12px 25px;
+    border: 1px solid #00ff00;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+}
+
+form button[type="submit"]:hover {
+    background: #00ff00;
+    color: #000;
+    box-shadow: 0 0 20px #00ff00;
+    transform: translateY(-2px);
+}
+
+form button[type="reset"] {
+    background: transparent;
+    color: #ff4444;
+    padding: 12px 25px;
+    border: 1px solid #ff4444;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+form button[type="reset"]:hover {
+    background: #ff4444;
+    color: #000;
+    box-shadow: 0 0 20px #ff4444;
+    transform: translateY(-2px);
+}
+
+/* Contenedor del formulario automático */
+.auto-form-container {
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid #333;
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.auto-form-led-border {
+    position: absolute;
+    border: 2px solid transparent;
+    border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff) 1;
+    animation: ledGlow 3s linear infinite;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5),
+                inset 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+/* Mensajes de error del formulario */
+form .errorlist {
+    color: #ff4444;
+    background: rgba(255, 68, 68, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ff4444;
+    margin-top: 5px;
+    font-size: 0.9em;
+}
+
+/* Estilos para checkboxes y radios */
+form input[type="checkbox"], 
+form input[type="radio"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+/* Grupos de botones en formularios automáticos */
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+/* Responsive para formularios automáticos */
+@media (max-width: 768px) {
+    .auto-form-container {
+        padding: 25px 20px;
+        margin: 0 10px;
+    }
+    
+    form p {
+        margin-bottom: 15px;
+    }
+    
+    .form-buttons {
+        flex-direction: column;
+    }
+    
+    form button[type="submit"],
+    form button[type="reset"] {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header con LED -->
+    <div class="led-header-frame">
+        <span class="user-name">Usuario: {{user.username}}</span>
+
+        <div class="header-led-border"></div>
+        <div class="header-content">
+            <div class="user-info">
+                
+                <a href="{% url 'pagina_principal' %}" class="home-btn">
+                    <span>🏠</span> Inicio
+                </a>
+                <a href="{% url 'inicio' %}" class="logout-btn">
+                    <span>🚪</span> Cerrar Sesión
+                </a>
+            </div>
+            <h1>SISTEMA DE VENTAS</h1>
+            <p>Gestión de Clientes, Tiendas y Compras</p>
+<nav class="main-nav">
+    <a href="{% url 'listar_clientes' %}" class="nav-btn">
+        <span class="btn-icon">👥</span>
+        <span class="btn-text">Clientes</span>
+    </a>
+    <a href="{% url 'listar_tiendas' %}" class="nav-btn">
+        <span class="btn-icon">🏪</span>
+        <span class="btn-text">Tiendas</span>
+    </a>
+    <a href="{% url 'listar_compras' %}" class="nav-btn">
+        <span class="btn-icon">🛒</span>
+        <span class="btn-text">Compras</span>
+    </a>
+</nav>
+        </div>
+    </div>
+    
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2024 Sistema de Ventas. Todos los derechos reservados.</p>
+    </div>
+
+    <script>
+        // Crear partículas flotantes
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 25;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const left = Math.random() * 100;
+                const delay = Math.random() * 6;
+                const duration = 3 + Math.random() * 3;
+                
+                particle.style.left = `${left}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                const colors = ['#ff00ff', '#00ffff', '#ffff00'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = randomColor;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+        });
+    </script>
+</body>
+</html>

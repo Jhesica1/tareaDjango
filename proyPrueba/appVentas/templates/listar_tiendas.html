@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="tiendas-section">
+    <h2>🏪 Listado de Tiendas</h2>
+    
+    {% if user.username == 'admin' %}
+        <a href="{% url 'crear_tienda' %}" class="btn-crear">➕ Crear Nueva Tienda</a>
+    {% endif %}
+    
+    {% if tiendas %}
+        <div class="table-container">
+            <table class="tiendas-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Dirección</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tienda in tiendas %}
+                    <tr>
+                        <td class="id-cell">{{ tienda.id_tienda }}</td>
+                        <td class="name-cell">{{ tienda.nombre }}</td>
+                        <td class="address-cell">{{ tienda.direccion }}</td>
+                        <td class="actions-cell">
+                            <a href="{% url 'editar_tienda' tienda.id_tienda %}" class="btn-editar">Editar</a>
+                            
+                            {% if user.username == 'admin' %}
+                                 <a href="{% url 'eliminar_tienda' tienda.id_tienda %}" class="btn-borrar">Eliminar</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-message">
+            <p>No hay tiendas registradas en el sistema.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

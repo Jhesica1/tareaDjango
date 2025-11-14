@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="compras-section">
+    <h2>🛒 Listado de Compras</h2>
+    
+    {% if user.username == 'admin' %}
+        <a href="{% url 'crear_compra' %}" class="btn-crear">➕ Crear Nueva Compra</a>
+    {% endif %}    
+    {% if compras %}
+        <div class="table-container">
+            <table class="compras-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Monto</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for compra in compras %}
+                    <tr>
+                        <td class="id-cell">{{ compra.id_compra }}</td>
+                        <td class="date-cell">{{ compra.fecha }}</td>
+                        <td class="monto-cell">${{ compra.monto }}</td>
+                        <td class="actions-cell">
+                            <a href="{% url 'editar_compra' compra.id_compra %}" class="btn-editar">Editar</a>
+                            {% if user.username == 'admin' %}
+                                <a href="{% url 'eliminar_compra' compra.id_compra %}" class="btn-borrar">Eliminar</a>
+                            {% endif %}
+                            
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-message">
+            <p>No hay compras registradas en el sistema.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

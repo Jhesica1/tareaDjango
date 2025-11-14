@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-section">
+    <h2>{{ titulo }}</h2>
+    
+    {% if error %}
+    <div style="color: red; margin-bottom: 20px;">
+        {{ error }}
+    </div>
+    {% endif %}
+    
+    <form method="post" class="form-container">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="fecha">Fecha:</label>
+            <input type="date" id="fecha" name="fecha" class="form-control" 
+                   value="{{ compra.fecha|default:'' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="monto">Monto:</label>
+            <input type="number" id="monto" name="monto" step="0.01" class="form-control"
+                   value="{{ compra.monto|default:'' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="cliente">Cliente:</label>
+            <select id="cliente" name="cliente" class="form-control" required>
+                <option value="">Seleccionar cliente...</option>
+                {% for cliente in clientes %}
+                <option value="{{ cliente.id_cliente }}" 
+                        {% if compra.cliente.id_cliente == cliente.id_cliente %}selected{% endif %}>
+                    {{ cliente.nombre }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="tienda">Tienda:</label>
+            <select id="tienda" name="tienda" class="form-control" required>
+                <option value="">Seleccionar tienda...</option>
+                {% for tienda in tiendas %}
+                <option value="{{ tienda.id_tienda }}"
+                        {% if compra.tienda.id_tienda == tienda.id_tienda %}selected{% endif %}>
+                    {{ tienda.nombre }} - {{ tienda.direccion }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn-guardar">Guardar</button>
+            <a href="{% url 'listar_compras' %}" class="btn-cancelar">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

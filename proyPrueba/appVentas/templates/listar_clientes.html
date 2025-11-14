@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="clientes-section">
+    <h2>👥 Listado de Clientes</h2>
+    
+    {% if user.username == 'admin' %}
+        <a href="{% url 'crear_cliente' %}" class="btn-crear">➕ Nuevo Cliente</a>
+    {% endif %}
+    
+    {% if clientes %}
+        <div class="table-container">
+            <table class="clientes-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cliente in clientes %}
+                    <tr>
+                        <td class="id-cell">{{ cliente.id_cliente }}</td>
+                        <td class="name-cell">{{ cliente.nombre }}</td>
+                        <td class="email-cell">{{ cliente.email }}</td>
+                        <td class="actions-cell">       
+                            <a href="{% url 'editar_cliente' cliente.id_cliente %}" class="btn-editar">Editar</a>
+                            
+                            {% if user.username == 'admin' %}
+                                <a href="{% url 'eliminar_cliente' cliente.id_cliente %}" class="btn-borrar">Eliminar</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-message">
+            <p>No hay clientes registrados en el sistema.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

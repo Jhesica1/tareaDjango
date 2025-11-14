@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESSENCE - Perfumes de Lujo</title>
+    <style>
+        /* TODOS LOS ESTILOS ANTERIORES DEL DISEÑO CON LED */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* LED Border Effect para HEADER */
+        .led-header-frame {
+            position: relative;
+            margin: 40px auto 60px;
+            max-width: 600px;
+            padding: 30px;
+        }
+
+        .header-led-border {
+            position: absolute;
+            border: 3px solid transparent;
+            border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff) 1;
+            animation: ledGlow 2s linear infinite;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.8),
+                        inset 0 0 20px rgba(255, 0, 255, 0.4);
+        }
+
+        /* LED Border Effect para PRODUCTOS */
+        .product-led-frame {
+            position: relative;
+            margin: 20px;
+        }
+
+        .product-led-border {
+            position: absolute;
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff) 1;
+            animation: ledGlow 3s linear infinite;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5),
+                        inset 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        @keyframes ledGlow {
+            0% { border-image-source: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff); }
+            25% { border-image-source: linear-gradient(45deg, #00ffff, #ffff00, #ff00ff, #00ffff); }
+            50% { border-image-source: linear-gradient(45deg, #ffff00, #ff00ff, #00ffff, #ffff00); }
+            75% { border-image-source: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff); }
+            100% { border-image-source: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff); }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 0;
+            color: #ccc;
+            letter-spacing: 2px;
+        }
+
+        /* Products Grid */
+        .products {
+            padding: 60px 20px;
+            background: #111;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(45deg, #2a2a2a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+            background: #1a1a1a;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .product-description {
+            color: #888;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-size: 1.6rem;
+            color: #ff00ff;
+            font-weight: bold;
+        }
+
+        /* NUEVO: Cuadro de Información */
+        .info-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        .info-led-frame {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px;
+        }
+
+        .info-led-border {
+            position: absolute;
+            border: 3px solid transparent;
+            border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff) 1;
+            animation: ledGlow 2s linear infinite;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255, 0, 255, 0.6),
+                        inset 0 0 25px rgba(255, 0, 255, 0.3);
+        }
+
+        .info-content {
+            text-align: center;
+        }
+
+        .info-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .info-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .info-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-item {
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Admin Button */
+        .admin-section {
+            text-align: center;
+            padding: 50px 20px;
+            background: #000;
+        }
+
+        .admin-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: #00ffff;
+            border: 1px solid #00ffff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .admin-button:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ff00ff;
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+
+        /* Footer */
+        .footer {
+            padding: 30px 20px;
+            text-align: center;
+            background: #000;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+
+        /* NUEVO: Control de sonido */
+        .sound-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .sound-button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .sound-button:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        /* NUEVO: Botones de compra */
+        .buy-button {
+            display: inline-block;
+            padding: 10px 25px;
+            background: transparent;
+            color: #ff00ff;
+            border: 1px solid #ff00ff;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .buy-button:hover {
+            background: #ff00ff;
+            color: #000;
+            box-shadow: 0 0 15px #ff00ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .product-image {
+                height: 300px;
+                font-size: 4rem;
+            }
+
+            .info-led-frame {
+                padding: 30px 20px;
+            }
+            
+            .sound-control {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+
+    <div class="sound-control">
+        <div class="sound-button" id="soundToggle">🔊</div>
+    </div>
+
+    <section class="hero">
+        <div class="led-header-frame">
+            <div class="header-led-border"></div>
+            <div class="hero-content">
+                <h1>ESSENCE</h1>
+                <p>FRAGANCIAS QUE DEFINEN MOMENTOS</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="products">
+        <h2 class="section-title">Colección Exclusiva</h2>
+        <div class="products-grid">
+
+            <div class="product-led-frame">
+                <div class="product-led-border"></div>
+                <div class="product-card">
+                    <div class="product-image">🌙</div>
+                    <div class="product-info">
+                        <h3 class="product-name">NOCTURNE</h3>
+                        <p class="product-description">Una fragancia misteriosa con notas de sándalo y ámbar para las noches inolvidables.</p>
+                        <div class="product-price">$189.00</div>
+                        <button class="buy-button">Añadir al Carrito</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="product-led-frame">
+                <div class="product-led-border"></div>
+                <div class="product-card">
+                    <div class="product-image">☀️</div>
+                    <div class="product-info">
+                        <h3 class="product-name">SOLARIS</h3>
+                        <p class="product-description">Energía y vitalidad con cítricos brillantes y notas florales para iluminar tu día.</p>
+                        <div class="product-price">$165.00</div>
+                        <button class="buy-button">Añadir al Carrito</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="product-led-frame">
+                <div class="product-led-border"></div>
+                <div class="product-card">
+                    <div class="product-image">🌊</div>
+                    <div class="product-info">
+                        <h3 class="product-name">AQUA</h3>
+                        <p class="product-description">Frescura oceánica con notas marinas y verdes que evocan la brisa del mar.</p>
+                        <div class="product-price">$175.00</div>
+                        <button class="buy-button">Añadir al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="info-led-frame">
+            <div class="info-led-border"></div>
+            <div class="info-content">
+                <h2>SOBRE ESSENCE</h2>
+                <p>En ESSENCE, creemos que cada fragancia cuenta una historia única. Con más de 20 años de experiencia en la industria del perfume, hemos perfeccionado el arte de crear aromas que capturan momentos inolvidables.</p>
+                <p>Nuestro equipo de maestros perfumistas combina tradición e innovación, utilizando solo los ingredientes más exquisitos de todo el mundo para crear experiencias olfativas extraordinarias.</p>
+                
+                <div class="info-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Misión</h3>
+                        <p>Crear fragancias que inspiren emociones y definan momentos especiales en la vida de nuestras personas.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🌟</div>
+                        <h3>Visión</h3>
+                        <p>Ser la marca de perfumes más innovadora y reconocida a nivel mundial por nuestra calidad y creatividad.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💎</div>
+                        <h3>Valores</h3>
+                        <p>Calidad, innovación, pasión y compromiso con la excelencia en cada detalle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Button Section -->
+    <section class="admin-section">
+        <a href="{% url 'listar_clientes' %}" class="admin-button">
+            🚀 Panel de Administración
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; JHESICA COLQUE 12768305 LP - 2024 ESSENCE Perfumes. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Audio para el efecto de sonido -->
+    <audio id="backgroundSound" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-tech-house-vibes-130.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Crear partículas flotantes
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const left = Math.random() * 100;
+                const delay = Math.random() * 6;
+                const duration = 3 + Math.random() * 3;
+                
+                particle.style.left = `${left}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                const colors = ['#ff00ff', '#00ffff', '#ffff00'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = randomColor;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Efecto de escritura para el título
+        const title = document.querySelector('.hero-content h1');
+        const text = title.textContent;
+        title.textContent = '';
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                title.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 150);
+            }
+        }
+
+        // Control de sonido
+        const soundToggle = document.getElementById('soundToggle');
+        const backgroundSound = document.getElementById('backgroundSound');
+        let isPlaying = false;
+
+        soundToggle.addEventListener('click', function() {
+            if (isPlaying) {
+                backgroundSound.pause();
+                soundToggle.textContent = '🔇';
+            } else {
+                backgroundSound.play().catch(e => {
+                    console.log("La reproducción automática fue bloqueada: ", e);
+                    // Si la reproducción automática falla, mostramos un mensaje
+                    alert("Haz clic en el botón de sonido para activar la música de fondo");
+                });
+                soundToggle.textContent = '🔊';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Iniciar sonido automáticamente (puede ser bloqueado por el navegador)
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setTimeout(typeWriter, 1000);
+            
+            // Intentar reproducir automáticamente con volumen bajo
+            backgroundSound.volume = 0.3;
+            backgroundSound.play().then(() => {
+                isPlaying = true;
+                soundToggle.textContent = '🔊';
+            }).catch(e => {
+                console.log("La reproducción automática fue bloqueada: ", e);
+                isPlaying = false;
+                soundToggle.textContent = '🔇';
+            });
+        });
+
+        // Efecto de reinicio de animación LED
+        setInterval(() => {
+            const allLeds = document.querySelectorAll('.header-led-border, .product-led-border, .info-led-border');
+            allLeds.forEach(led => {
+                led.style.animation = 'none';
+                setTimeout(() => {
+                    led.style.animation = 'ledGlow 3s linear infinite';
+                }, 100);
+            });
+        }, 4000);
+
+        // Efecto para botones de compra
+        document.querySelectorAll('.buy-button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Efecto visual al hacer clic
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+                
+                // Mensaje de confirmación
+                alert('Producto añadido al carrito');
+            });
+        });
+    </script>
+</body>
+</html>

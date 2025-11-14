@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auto-form-container" style="position: relative; z-index: 100;">
+    <!-- Remover temporalmente el borde LED problemático -->
+    <!-- <div class="auto-form-led-border"></div> -->
+    
+    <h2 style="color: #00ffff; text-align: center; margin-bottom: 30px; border-bottom: 2px solid #ff00ff; padding-bottom: 10px;">
+        Crear Cliente
+    </h2>
+    
+    <form action="" method="post" style="position: relative; z-index: 1000;">
+        {% csrf_token %}
+        
+        <!-- Renderizar manualmente los campos para mayor control -->
+        <div class="form-fields" style="position: relative; z-index: 1001;">
+            {% for field in form %}
+            <div class="form-field" style="margin-bottom: 20px; position: relative; z-index: 1002;">
+                <label for="{{ field.id_for_label }}" style="display: block; color: #00ffff; margin-bottom: 8px; z-index: 1003;">
+                    {{ field.label }}
+                </label>
+                <div style="position: relative; z-index: 1004;">
+                    {{ field }}
+                </div>
+                {% if field.help_text %}
+                <small style="color: #888; font-size: 12px;">{{ field.help_text }}</small>
+                {% endif %}
+                {% if field.errors %}
+                <div style="color: #ff4444; font-size: 12px;">
+                    {{ field.errors }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="form-buttons" style="position: relative; z-index: 1001; margin-top: 30px;">
+            <button type="submit" style="position: relative; z-index: 1002;">Crear Cliente</button>
+            <button type="reset" style="position: relative; z-index: 1002;">Cancelar</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* Reset completo de estilos problemáticos */
+    .auto-form-container * {
+        pointer-events: all !important;
+    }
+    
+    .auto-form-container form * {
+        z-index: 1000 !important;
+        position: relative !important;
+    }
+    
+    /* Estilos específicos para inputs */
+    .auto-form-container input,
+    .auto-form-container select,
+    .auto-form-container textarea {
+        background: #2a2a2a !important;
+        color: white !important;
+        border: 1px solid #444 !important;
+        padding: 12px !important;
+        width: 100% !important;
+        border-radius: 8px !important;
+        z-index: 1001 !important;
+    }
+    
+    .auto-form-container input:focus,
+    .auto-form-container select:focus,
+    .auto-form-container textarea:focus {
+        border-color: #00ffff !important;
+        outline: none !important;
+        box-shadow: 0 0 10px #00ffff !important;
+    }
+</style>
+{% endblock %}

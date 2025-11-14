@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-section">
+    <h2>Editar Cliente</h2>
+    
+    <form method="post" class="form-container">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="id_nombre">Nombre:</label>
+            {{ form.nombre }}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_correo">Correo:</label>
+            {{ form.correo }}
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn-guardar">Guardar Cambios</button>
+            <a href="{% url 'listar_clientes' %}" class="btn-cancelar">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
